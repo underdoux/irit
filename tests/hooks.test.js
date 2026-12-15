@@ -106,3 +106,31 @@ test('track records edits and writes last-session handoff, keeping a written Han
   const ctx = JSON.parse(run('hooks/session-start.js', { cwd: dir }, { cfg })).hookSpecificOutput.additionalContext;
   assert.match(ctx, /Where the last session stopped/);
 });
+
+test('map lists CommonJS exports too', () => {
+  const dir = tmp();
+  execFileSync('git', ['init', '-q', dir]);
+  fs.mkdirSync(path.join(dir, 'lib'));
+  fs.writeFileSync(path.join(dir, 'lib', 'store.js'), 'function load() {}\nfunction save() {}\nmodule.exports = { load, save: save, ROOT };\n');
+  fs.writeFileSync(path.join(dir, 'lib', 'one.js'), 'exports.parse = () => 1;\nmodule.exports.fmt = 2;\n');
+  fs.mkdirSync(path.join(dir, '.irit'));
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'map.js'), dir]);
+  const map = fs.readFileSync(path.join(dir, '.irit', 'map.md'), 'utf8');
+  assert.match(map, /store\.js\(load,save,ROOT\)/);
+  assert.match(map, /one\.js\(parse,fmt\)/);
+});
+
+test('map counts only local modules as hubs and lists docs/examples last', () => {
+  const dir = tmp();
+  execFileSync('git', ['init', '-q', dir]);
+  for (const d of ['app', 'docs']) fs.mkdirSync(path.join(dir, d));
+  fs.writeFileSync(path.join(dir, 'app', 'db.py'), 'def get_db():\n    """\n    class not_a_class here\n    """\n');
+  for (const n of ['a', 'b']) fs.writeFileSync(path.join(dir, 'app', n + '.py'), 'import os\nfrom app import db\ndef ' + n + '_view(): pass\n');
+  fs.writeFileSync(path.join(dir, 'docs', 'conf.py'), 'import os\ndef setup(): pass\n');
+  fs.mkdirSync(path.join(dir, '.irit'));
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'map.js'), dir]);
+  const map = fs.readFileSync(path.join(dir, '.irit', 'map.md'), 'utf8');
+  assert.match(map, /Hubs \(most imported\): app×2\n/);
+  assert.doesNotMatch(map, /os×|not_a_class/);
+  assert.ok(map.indexOf('app/:') < map.indexOf('docs/:'), map);
+});
