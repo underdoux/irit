@@ -1,8 +1,11 @@
 irit
 Copyright 2026 underdoux
 
-irit is written from scratch. No code or text is copied from the projects
-below; their ideas shaped it. Each project's name is its owner's, and some are
+irit is written from scratch, with one exception: kb/uiux/ holds design data
+tables copied from UI UX Pro Max (Copyright (c) 2024 Next Level Builder, MIT
+License, full text in kb/uiux/LICENSE). No other code or text is copied from
+the projects below; their ideas shaped it. THIRD_PARTY_NOTICES.md lists each
+project, its license and exactly how irit uses it. Each project's name is its owner's, and some are
 trademarks (for example Caveman, BMad Method, career-ops, Archify). irit is not
 affiliated with or endorsed by any of them.
 
@@ -31,6 +34,25 @@ Design and diagrams
 - impeccable, Paul Bakaus (Apache-2.0)
 - archify, tt-a1i (Apache-2.0)
 - diagram-design, Cathryn Lavery (MIT)
+- frontend-design plugin, Anthropic (Apache-2.0)
+- agents (ui-design plugin), Seth Hobson (MIT)
+- web-design skill, KAOPU-XiaoPu (MIT)
+
+Android
+- awesome-android-agent-skills, new-silvermoon (Apache-2.0)
+- compose-performance-skills, skydoves (Apache-2.0)
+- compose-skill, Meet Miyani (MIT)
+- claude-android-ninja, Drjacky (Apache-2.0)
+
+Coding agents and Telegram bot
+- agents, Seth Hobson (MIT)
+- caveman cavecrew, Julius Brussee (Apache-2.0)
+- superpowers subagent-driven-development, Jesse Vincent (MIT)
+- Telegram plugin, Anthropic (Apache-2.0)
+
+Optional integrations (not bundled, set up by the user)
+- Playwright MCP, Microsoft (Apache-2.0)
+- Context7, Upstash (MIT)
 
 Research
 - REA, morluto (MIT)

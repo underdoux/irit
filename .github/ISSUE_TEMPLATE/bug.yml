@@ -1,0 +1,24 @@
+name: Bug
+description: Sesuatu di irit tidak jalan seperti seharusnya
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Apa yang terjadi
+      description: Langkah untuk mengulang, hasil yang terlihat, dan hasil yang diharapkan.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versi irit dan Claude Code
+      placeholder: "irit 0.2.0, Claude Code 2.x, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log atau output
+      description: Hapus token, kunci API dan data pribadi sebelum menempel.
+      render: text

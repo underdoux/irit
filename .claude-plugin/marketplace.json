@@ -1,7 +1,15 @@
 {
   "name": "irit-local",
-  "owner": { "name": "underdoux" },
+  "description": "irit: token-frugal coding and design plugin for Claude Code.",
+  "owner": {
+    "name": "underdoux"
+  },
   "plugins": [
-    { "name": "irit", "source": "./", "description": "Token-frugal coding in one plugin." }
+    {
+      "name": "irit",
+      "source": "./",
+      "description": "Token-frugal coding and design in one plugin.",
+      "version": "0.2.0"
+    }
   ]
 }

@@ -1,0 +1,15 @@
+name: Ide fitur atau skill
+description: Usul fitur, skill, atau sumber plugin baru untuk digabung
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah yang mau diselesaikan
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Usulan
+      description: Kalau berasal dari plugin lain, sertakan link repo dan lisensinya.

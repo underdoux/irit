@@ -25,4 +25,22 @@ In a project with `.irit/`, session start also injects notes, map and last-sessi
 about 1,000 tokens together). That spends tokens up front to avoid repeated searches and
 re-discovery of build and test commands.
 
+## 0.2.0: design added
+
+Adding irit-web, irit-android, a bigger irit-design and the irit-ui-auditor agent raised the
+listing from ~535 to ~711 tok per session. The five coding agents and irit-team brought it to
+**~1,034 tok** (each agent costs ~50 tok in the listing; its full prompt loads only when used).
+The Telegram bot runs outside Claude Code and adds nothing to the listing. The design knowledge (about 1.2 MB of tables and
+guides) is never loaded: `scripts/kb.js` returns only matching rows. Examples measured on
+2026-12-16:
+
+| Query | Output |
+|---|---|
+| `kb.js system "aplikasi fitness tracker mobile" --stack jetpack-compose` | ~2,000 chars (~500 tok): style, palette, fonts, landing, motion, 6 Compose rules |
+| `kb.js search "lazycolumn jank" --in android --n 1` | ~500 chars (~125 tok) |
+| 5 results from all tables | under 3,000 chars (test-enforced) |
+
+For comparison, loading the UI UX Pro Max skill text plus its tables into context would cost
+tens of thousands of tokens.
+
 Not measured yet: a live A/B run on a real task (output tokens and number of tool calls).

@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # Windows is new and not verified yet: it reports, but does not block merges.
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: [18, 20, 22, 24]
+        experimental: [false]
+        include:
+          - os: windows-latest
+            node: 22
+            experimental: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Consistency check
+        run: npm run check
+      - name: Tests
+        run: npm test
+
+  validate:
+    name: claude plugin validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate plugin and marketplace manifests
+        run: npx -y @anthropic-ai/claude-code@latest plugin validate .
+
+  conventions:
+    name: branch and PR title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name and PR title
+        env:
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -eu
+          ok=1
+          if [ "$BASE" = "main" ]; then
+            case "$HEAD" in develop|release/*|hotfix/*) ;; *) echo "::error::PRs into main come from develop, release/* or hotfix/* (got $HEAD). See CONTRIBUTING.md."; ok=0;; esac
+          else
+            case "$HEAD" in feat/*|fix/*|docs/*|chore/*|refactor/*|test/*|ci/*|perf/*|design/*|hotfix/*|main|dependabot/*) ;; *) echo "::error::Branch $HEAD does not follow <type>/<short-name>. See CONTRIBUTING.md."; ok=0;; esac
+          fi
+          if ! printf '%s' "$TITLE" | grep -Eq '^(feat|fix|docs|chore|refactor|test|ci|perf|build|style|revert|release)(\([a-z0-9-]+\))?!?: .+'; then
+            echo "::error::PR title must be a Conventional Commit, e.g. 'feat(design): add irit-web'. Got: $TITLE"; ok=0
+          fi
+          [ "$ok" = 1 ]

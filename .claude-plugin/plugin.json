@@ -1,8 +1,25 @@
 {
   "name": "irit",
-  "version": "0.1.0",
-  "description": "Token-frugal coding: terse answers, smallest complete change, root cause first, evidence before claims, cached project notes and map, no repeated file reads.",
-  "author": { "name": "underdoux", "url": "https://github.com/underdoux" },
+  "version": "0.2.0",
+  "description": "Token-frugal coding plus design: terse answers, smallest complete change, root cause first, evidence before claims, cached project notes and map, no repeated file reads, and an on-demand UI/UX knowledge base for web and Android.",
+  "author": {
+    "name": "underdoux",
+    "url": "https://github.com/underdoux"
+  },
   "license": "MIT",
-  "keywords": ["tokens", "efficiency", "coding", "terse", "tdd", "debugging"]
+  "keywords": [
+    "tokens",
+    "efficiency",
+    "coding",
+    "terse",
+    "tdd",
+    "debugging",
+    "design",
+    "ui-ux",
+    "web",
+    "android",
+    "jetpack-compose"
+  ],
+  "homepage": "https://github.com/underdoux/irit",
+  "repository": "https://github.com/underdoux/irit"
 }

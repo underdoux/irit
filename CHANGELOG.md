@@ -1,0 +1,36 @@
+# Changelog
+
+Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
+
+## [Unreleased]
+
+## [0.2.0] - 2026-12-16
+
+### Added
+- Knowledge base desain `kb/` dan skrip `scripts/kb.js` (`list`, `search`, `show`, `system`). Data dari UI UX Pro Max (MIT): 89 gaya, 194 jenis produk dengan palet dan aturan, 74 pasangan font, 34 pola landing, 141 aturan UX, aturan untuk 23 stack.
+- Skill `irit-web`: build website dan web app dari brief sampai cek di browser.
+- Skill `irit-android`: aplikasi Android dengan Kotlin, Jetpack Compose dan Material 3.
+- Agent `irit-ui-auditor`: audit UI di konteks terpisah, temuan diurutkan dari dampak terbesar.
+- Agent coding: `irit-architect` (rancangan), `irit-builder` (satu tiket, tes dulu), `irit-tester` (celah tes), `irit-debugger` (akar masalah), `irit-security` (review keamanan).
+- Skill `irit-team`: membagi pekerjaan besar ke agent supaya konteks utama tetap kecil.
+- Bot Telegram `bot/telegram.js` (`npm run telegram`): memberi perintah ke Claude Code dari Telegram, dengan daftar ID yang diizinkan, sesi per proyek, `/stop`, dan tanpa `bypassPermissions`.
+- Panduan `kb/web.md` dan `kb/android.md`, dicari per bagian.
+- Kata kunci bahasa Indonesia untuk pencarian (toko, restoran, klinik, belajar, dan lain-lain).
+- CI (Node 18-24, cek konsistensi, `claude plugin validate`, aturan nama branch dan judul PR), workflow rilis dari tag, Dependabot mingguan ke `develop`.
+- `scripts/check.js`: memastikan versi, skill, agent, hook, data, dan dokumen konsisten.
+- Dokumen: CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, THIRD_PARTY_NOTICES, docs/ARCHITECTURE, docs/SKILLS, docs/INTEGRATIONS, template issue dan PR.
+
+### Changed
+- `irit-design` sekarang membuat design system dari data, menyimpannya di `.irit/design.md`, dan mencari aturan sesuai kebutuhan.
+
+### Fixed
+- Peta proyek: export CommonJS terbaca, hanya modul lokal yang dihitung sebagai hub, pola per bahasa tidak salah cocok di docstring Python, folder docs dan examples ditaruh paling akhir.
+
+## [0.1.0] - 2026-12-15
+
+### Added
+- Rilis pertama: aturan inti hemat token, 14 skill, agent `irit-scout` dan `irit-reviewer`, hook penjaga baca ulang, penjaga perintah berbahaya, memori proyek `.irit/`, `squeeze.js`, `map.js`, `mode.js`.
+
+[Unreleased]: https://github.com/underdoux/irit/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/underdoux/irit/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/underdoux/irit/releases/tag/v0.1.0
