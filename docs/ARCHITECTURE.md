@@ -33,6 +33,7 @@ flowchart LR
 | `scripts/kb.js` | Mencari knowledge base desain dan membuat design system |
 | `scripts/sync-cli-anything.js` | Alat maintainer: memperbarui `kb/cli/` dari clone CLI-Anything |
 | `scripts/check.js` | Cek konsistensi repo untuk CI dan rilis |
+| `bot/mcp.js` | Konektor `irit-telegram`: server MCP yang membaca pengaturan plugin dan menyalakan, menghentikan, atau memeriksa bot |
 | `bot/telegram.js` | Bot Telegram yang menjalankan `claude -p` di proyek (lihat [TELEGRAM.md](TELEGRAM.md)) |
 | `skills/*/SKILL.md` | Instruksi per pekerjaan, dimuat hanya saat dipakai |
 | `agents/*.md` | Subagent dengan konteks terpisah: scout, architect, builder, tester, debugger, reviewer, security, ui-auditor |

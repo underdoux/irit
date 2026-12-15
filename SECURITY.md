@@ -21,7 +21,7 @@ Jangan buka issue publik untuk masalah keamanan. Laporkan lewat [GitHub Security
 
 ## Bot Telegram
 
-`bot/telegram.js` menjalankan Claude Code atas perintah dari Telegram. Pengamannya: hanya ID di `IRIT_TG_ALLOWED_USERS` dan hanya chat pribadi; `bypassPermissions` ditolak; teks pesan masuk lewat stdin, tidak lewat baris perintah; ID sesi, model, dan daftar tool divalidasi; token hanya dibaca dari variabel lingkungan atau `~/.config/irit/telegram.env`, dan bot memperingatkan kalau file itu bisa dibaca user lain. Isi jawaban melewati server Telegram. Detail: [docs/TELEGRAM.md](docs/TELEGRAM.md).
+`bot/telegram.js` menjalankan Claude Code atas perintah dari Telegram. Pengamannya: hanya ID di `IRIT_TG_ALLOWED_USERS` dan hanya chat pribadi; `bypassPermissions` ditolak; teks pesan masuk lewat stdin, tidak lewat baris perintah; ID sesi, model, dan daftar tool divalidasi; token hanya dibaca dari variabel lingkungan atau `~/.config/irit/telegram.env`, dan bot memperingatkan kalau file itu bisa dibaca user lain. Lewat konektor `irit-telegram`, token disimpan Claude Code sebagai pengaturan rahasia plugin, diteruskan ke bot lewat variabel lingkungan, dan disensor dari log yang ditampilkan; `telegram_send` hanya mengirim ke ID yang diizinkan. Isi jawaban melewati server Telegram. Detail: [docs/TELEGRAM.md](docs/TELEGRAM.md).
 
 ## Dependensi
 

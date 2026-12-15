@@ -24,5 +24,41 @@
     "telegram"
   ],
   "homepage": "https://github.com/underdoux/irit",
-  "repository": "https://github.com/underdoux/irit"
+  "repository": "https://github.com/underdoux/irit",
+  "userConfig": {
+    "telegram_bot_token": {
+      "type": "string",
+      "title": "Telegram bot token",
+      "description": "Token dari @BotFather untuk bot Telegram irit. Disimpan di penyimpanan aman Claude Code, bukan di file.",
+      "sensitive": true,
+      "required": false
+    },
+    "telegram_allowed_users": {
+      "type": "string",
+      "title": "Telegram user IDs",
+      "description": "ID Telegram angka yang boleh memberi perintah, pisahkan dengan koma. Kosongkan dulu kalau belum tahu: bot akan membalas ID-mu.",
+      "sensitive": false,
+      "required": false
+    },
+    "telegram_projects": {
+      "type": "string",
+      "title": "Proyek untuk bot",
+      "description": "Opsional. nama=path;nama=path, misalnya web=~/code/toko-web. Kosong = folder tempat Claude Code dibuka.",
+      "sensitive": false,
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "irit-telegram": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bot/mcp.js"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "${user_config.telegram_bot_token}",
+        "IRIT_TG_ALLOWED_USERS": "${user_config.telegram_allowed_users}",
+        "IRIT_TG_PROJECTS": "${user_config.telegram_projects}"
+      }
+    }
+  }
 }

@@ -31,7 +31,7 @@ Adding irit-web, irit-android, a bigger irit-design and the irit-ui-auditor agen
 listing from ~535 to ~711 tok per session. The five coding agents and irit-team brought it to
 ~1,034 tok, and irit-cli (CLI-Anything) to **~1,123 tok** (each agent or skill costs 30-90 tok in the
 listing; its full prompt loads only when used). The CLI-Anything method and catalog (~110 KB) stay on disk.
-The Telegram bot runs outside Claude Code and adds nothing to the listing. The design knowledge (about 1.2 MB of tables and
+The Telegram bot runs outside Claude Code. Its connector adds two small MCP tools (`telegram_bot`, `telegram_send`), whose schemas Claude Code may load on demand. The design knowledge (about 1.2 MB of tables and
 guides) is never loaded: `scripts/kb.js` returns only matching rows. Examples measured on
 2026-12-16:
 

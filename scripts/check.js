@@ -44,6 +44,20 @@ for (const file of fs.readdirSync(path.join(ROOT, 'agents'))) {
   if (!fm.description) fail(`agents/${file}: description missing`);
   if (!read('README.md').includes(fm.name)) fail(`README.md does not mention agent ${fm.name}`);
 }
+for (const [name, srv] of Object.entries(plugin.mcpServers || {})) {
+  for (const arg of srv.args || []) {
+    const m = String(arg).match(/^\$\{CLAUDE_PLUGIN_ROOT\}\/(.+)$/);
+    if (m && !fs.existsSync(path.join(ROOT, m[1]))) fail(`mcpServers.${name}: ${arg} is missing`);
+  }
+  for (const [k, v] of Object.entries(srv.env || {})) {
+    for (const ref of String(v).matchAll(/\$\{user_config\.([\w-]+)\}/g)) {
+      if (!(plugin.userConfig || {})[ref[1]]) fail(`mcpServers.${name}.env.${k} uses user_config.${ref[1]}, which plugin.json userConfig does not declare`);
+    }
+  }
+}
+for (const [k, o] of Object.entries(plugin.userConfig || {})) {
+  if (/token|key|secret|password/i.test(k) && !o.sensitive) fail(`userConfig.${k} looks secret but is not marked sensitive`);
+}
 const hooks = json('hooks/hooks.json').hooks;
 for (const [event, groups] of Object.entries(hooks)) for (const g of groups) for (const h of g.hooks) {
   const m = h.command.match(/\$\{CLAUDE_PLUGIN_ROOT\}\/([^"\s]+)/);
