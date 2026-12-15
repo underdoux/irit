@@ -56,6 +56,7 @@ for (const f of walk(path.join(ROOT, 'kb')).filter((f) => f.endsWith('.csv'))) {
   if (!rows.length) fail(`${path.relative(ROOT, f)}: no rows`);
 }
 if (!fs.existsSync(path.join(ROOT, 'kb/uiux/LICENSE'))) fail('kb/uiux/LICENSE missing (required by the MIT license of the vendored data)');
+if (fs.existsSync(path.join(ROOT, 'kb/cli')) && !fs.existsSync(path.join(ROOT, 'kb/cli/LICENSE'))) fail('kb/cli/LICENSE missing (required by the Apache-2.0 license of the vendored data)');
 for (const f of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md', 'CONTRIBUTING.md']) if (!fs.existsSync(path.join(ROOT, f))) fail(`${f} missing`);
 
 if (errors.length) { console.error(errors.map((e) => '✗ ' + e).join('\n')); process.exit(1); }

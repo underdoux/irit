@@ -31,11 +31,12 @@ flowchart LR
 | `scripts/squeeze.js` | Meringkas output perintah panjang; log lengkap tetap disimpan |
 | `scripts/mode.js` | Menyimpan level untuk pengguna atau proyek |
 | `scripts/kb.js` | Mencari knowledge base desain dan membuat design system |
+| `scripts/sync-cli-anything.js` | Alat maintainer: memperbarui `kb/cli/` dari clone CLI-Anything |
 | `scripts/check.js` | Cek konsistensi repo untuk CI dan rilis |
 | `bot/telegram.js` | Bot Telegram yang menjalankan `claude -p` di proyek (lihat [TELEGRAM.md](TELEGRAM.md)) |
 | `skills/*/SKILL.md` | Instruksi per pekerjaan, dimuat hanya saat dipakai |
 | `agents/*.md` | Subagent dengan konteks terpisah: scout, architect, builder, tester, debugger, reviewer, security, ui-auditor |
-| `kb/` | Data dan panduan desain (lihat `kb/README.md`) |
+| `kb/` | Data desain dan CLI-Anything (lihat `kb/README.md`) |
 | `tests/` | Tes `node:test` tanpa dependensi |
 
 ## Data di proyek pengguna

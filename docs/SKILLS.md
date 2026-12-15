@@ -15,6 +15,7 @@ Panggil dengan `/nama-skill` atau cukup minta dengan kata-kata biasa; Claude mem
 | `/irit-ship` | Cek lengkap, pesan commit, isi PR | "ship" |
 | `/irit-audit` | Audit seluruh repo, 10 temuan teratas | "audit repo ini" |
 | `/irit-memory` | Siapkan `.irit/`, serah terima, cari pekerjaan lama | `/irit-memory init` |
+| `/irit-cli` | CLI-Anything: cari CLI siap pakai atau buat harness CLI dari source software | "bikin Blender bisa dikontrol dari terminal" |
 | `/irit-team` | Bagi pekerjaan besar ke agent coding | "kerjakan fitur ini pakai agent" |
 
 ## Desain

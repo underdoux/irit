@@ -12,6 +12,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - Skill `irit-android`: aplikasi Android dengan Kotlin, Jetpack Compose dan Material 3.
 - Agent `irit-ui-auditor`: audit UI di konteks terpisah, temuan diurutkan dari dampak terbesar.
 - Agent coding: `irit-architect` (rancangan), `irit-builder` (satu tiket, tes dulu), `irit-tester` (celah tes), `irit-debugger` (akar masalah), `irit-security` (review keamanan).
+- Skill `irit-cli` dengan data CLI-Anything (Apache-2.0) di `kb/cli/`: katalog 103 CLI siap pakai dan metode membuat CLI harness dari source software. `scripts/sync-cli-anything.js` untuk memperbaruinya.
 - Skill `irit-team`: membagi pekerjaan besar ke agent supaya konteks utama tetap kecil.
 - Bot Telegram `bot/telegram.js` (`npm run telegram`): memberi perintah ke Claude Code dari Telegram, dengan daftar ID yang diizinkan, sesi per proyek, `/stop`, dan tanpa `bypassPermissions`.
 - Panduan `kb/web.md` dan `kb/android.md`, dicari per bagian.

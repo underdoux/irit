@@ -43,3 +43,14 @@ test('system picks a product type, also from Indonesian words, and can save it',
 test('show prints a full row', () => {
   assert.match(kb(['show', 'styles', '1']).stdout, /^\[styles #1\] /);
 });
+
+test('cli-anything tables: catalog and harness are searchable, kept out of design search', () => {
+  const run = (...a) => { const r = kb(a); assert.strictEqual(r.status, 0, r.stderr); return r.stdout; };
+  const cat = run('search', 'blender 3d modeling', '--in', 'cli:catalog', '--n', '1');
+  assert.match(cat, /\[cli:catalog #\d+\] blender/);
+  assert.match(cat, /cli-anything-blender/);
+  const h = run('search', 'test strategy subprocess', '--in', 'cli', '--n', '2');
+  assert.match(h, /cli:harness/);
+  assert.ok(!/cli:/.test(run('search', 'video editing', '--n', '5')), 'cli tables must not appear in default search');
+  assert.match(run('show', 'cli:harness', '3'), /Codebase Analysis/);
+});

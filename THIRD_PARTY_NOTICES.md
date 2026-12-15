@@ -4,7 +4,7 @@ irit menggabungkan ide dari plugin dan skill open source. Tabel ini mencatat set
 
 Arti kolom "Dipakai sebagai":
 
-- **Data disalin**: file asli ikut di repo ini, lengkap dengan lisensinya. Hanya berlaku untuk `kb/uiux/`.
+- **Data disalin**: file asli ikut di repo ini, lengkap dengan lisensinya. Hanya berlaku untuk `kb/uiux/` dan `kb/cli/`.
 - **Ide**: irit menulis ulang dengan kata-katanya sendiri. Tidak ada kode atau teks yang disalin.
 - **Integrasi opsional**: tidak ikut di repo; kamu memasangnya sendiri kalau mau (lihat [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)).
 
@@ -15,6 +15,8 @@ Nama setiap proyek adalah milik pemiliknya, dan beberapa merupakan merek dagang 
 | Sumber | Pemilik | Lisensi | Yang disalin | Versi |
 |---|---|---|---|---|
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Next Level Builder | MIT | 12 tabel CSV (gaya, palet, font, pola landing, produk, aturan UX, grafik, ikon, motion, performa React) dan 23 tabel aturan per stack, di `kb/uiux/`. Teks lisensi asli: [kb/uiux/LICENSE](kb/uiux/LICENSE) | commit `fc9f19d` |
+
+| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | HKUDS | Apache-2.0 | `cli-anything-plugin/HARNESS.md` dan `guides/*.md` tanpa perubahan (`kb/cli/harness.md`, `kb/cli/guides/`); `registry.json` dan `public_registry.json` diubah menjadi `kb/cli/catalog.csv` oleh `scripts/sync-cli-anything.js`. Teks lisensi: [kb/cli/LICENSE](kb/cli/LICENSE) | commit `34f5195` |
 
 Yang **tidak** disalin dari UI UX Pro Max: skrip Python, katalog Google Fonts, lisensi font, dan data ikon Phosphor. irit memakai skrip pencarinya sendiri (`scripts/kb.js`, Node.js).
 
@@ -54,6 +56,8 @@ Yang **tidak** disalin dari UI UX Pro Max: skrip Python, katalog Google Fonts, l
 | [REA](https://github.com/morluto/rea) | morluto | MIT | Reverse engineering yang legal |
 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Panniantong | MIT | Riset dari sumber publik (tanpa scraping yang perlu login) |
 | [career-ops](https://github.com/career-ops-hq/career-ops) | Santiago Fernández de Valderrama | MIT | Mencocokkan lowongan dengan CV |
+
+Dari CLI-Anything, yang **tidak** disalin: kode Python harness per software, `skill_generator.py`, perintah plugin, dan CLI-Hub. Skill `/irit-cli` ditulis ulang oleh irit. CLI di katalog dipasang sendiri oleh pengguna dari sumber aslinya, masing-masing dengan lisensinya.
 
 ## Integrasi opsional (tidak ikut di repo)
 

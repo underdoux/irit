@@ -2,3 +2,4 @@
 *.png binary
 *.jpg binary
 kb/uiux/** linguist-vendored
+kb/cli/** linguist-vendored

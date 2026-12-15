@@ -6,7 +6,7 @@
 
 Satu plugin Claude Code untuk coding dan desain yang hemat token. Isinya gabungan ide dari 28 plugin dan skill populer (lihat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), ditulis ulang supaya ringkas: aturan inti pendek yang selalu aktif, skill yang baru dimuat saat dipakai, pengetahuan desain yang dicari bukan dimuat, dan hook yang mencegah kerja berulang.
 
-## Yang selalu aktif (sekitar 1.500 token per sesi)
+## Yang selalu aktif (sekitar 1.600 token per sesi)
 
 - **Aturan inti** lewat hook SessionStart: jawaban duluan, tanpa basa-basi, langkah bernomor, perubahan sekecil mungkin, cari akar masalah, tidak mengklaim selesai tanpa bukti.
 - **Penjaga baca ulang**: menolak sekali pembacaan ulang file yang belum berubah di sesi yang sama.
@@ -26,6 +26,7 @@ Satu plugin Claude Code untuk coding dan desain yang hemat token. Isinya gabunga
 | `/irit-ship` | Cek lengkap, pesan commit, isi PR |
 | `/irit-audit` | Audit seluruh repo, 10 temuan teratas |
 | `/irit-memory` | Siapkan `.irit/`, tulis serah terima, cari pekerjaan lama |
+| `/irit-cli` | CLI-Anything: cari CLI siap pakai untuk software (GIMP, Blender, LibreOffice, OBS, dan 100 lainnya) atau buat CLI baru dari source supaya bisa dikendalikan agent |
 | `/irit-team` | Bagi pekerjaan besar ke agent coding supaya konteks utama tetap kecil |
 | `/irit-design` | Design system dari brief, kritik UI, anti tampilan generik |
 | `/irit-web` | Website dan web app: brief, build, aksesibilitas, performa, cek di browser |
@@ -60,6 +61,14 @@ node scripts/kb.js search "form error" --in ux-guidelines --n 3
 ```
 
 Kata kunci bahasa Indonesia juga dikenali (toko, restoran, klinik, belajar, dan lain-lain). Detail: [kb/README.md](kb/README.md).
+
+## CLI-Anything
+
+`/irit-cli` membawa metode dan katalog [CLI-Anything](https://github.com/HKUDS/CLI-Anything): cari CLI siap pakai untuk 103 software, atau buat CLI baru dari source software dengan tes lengkap supaya agent bisa mengendalikannya. Data ada di `kb/cli/` dan dicari dengan `kb.js`, jadi tidak memakan konteks.
+
+```
+node scripts/kb.js search "edit video" --in cli:catalog --n 3
+```
 
 ## Skrip
 

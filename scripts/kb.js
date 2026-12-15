@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 // irit knowledge base: search design data and guides without loading them into context.
 //   node kb.js list
-//   node kb.js search "<query>" [--in styles,colors,web,android,stack:react] [--n 5] [--full]
+//   node kb.js search "<query>" [--in styles,colors,web,android,stack:react,stacks,cli] [--n 5] [--full]
 //   node kb.js show <table> <No>
 //   node kb.js system "<product or brief>" [--stack <name>] [--save]
-// Data: kb/uiux/*.csv (from UI UX Pro Max, MIT, see kb/uiux/LICENSE) and kb/*.md (irit's own guides).
+// Data: kb/uiux/*.csv (from UI UX Pro Max, MIT, see kb/uiux/LICENSE), kb/*.md (irit's own guides),
+// kb/cli/ (from CLI-Anything, Apache-2.0, see kb/cli/LICENSE; tables cli:catalog, cli:harness, cli:<guide>).
 'use strict';
 const fs = require('fs');
 const path = require('path');
 
 const KB = path.join(__dirname, '..', 'kb');
 const UIUX = path.join(KB, 'uiux');
+const CLI = path.join(KB, 'cli');
 
 // Fields printed per table, first one is the row's name. Everything else stays on disk.
 const SHOW = {
@@ -26,6 +28,7 @@ const SHOW = {
   'ux-guidelines': ['Issue', 'Category', 'Platform', 'Do', "Don't", 'Severity'],
   'app-interface': ['Issue', 'Category', 'Platform', 'Do', "Don't", 'Severity'],
   'react-performance': ['Issue', 'Category', 'Do', "Don't", 'Severity'],
+  'cli:catalog': ['Name', 'Display', 'Category', 'Description', 'Requires', 'Command', 'Install', 'Kind'],
   stack: ['Guideline', 'Category', 'Do', "Don't", 'Severity', 'Docs URL'],
 };
 const CODE = /code|snippet|tailwind config/i;
@@ -53,6 +56,11 @@ function tables() {
   const sd = path.join(UIUX, 'stacks');
   if (fs.existsSync(sd)) for (const f of fs.readdirSync(sd)) if (f.endsWith('.csv')) out['stack:' + f.slice(0, -4)] = path.join(sd, f);
   for (const f of fs.readdirSync(KB)) if (f.endsWith('.md') && f !== 'README.md') out[f.slice(0, -3)] = path.join(KB, f);
+  if (fs.existsSync(CLI)) {
+    for (const f of fs.readdirSync(CLI)) if (/\.(csv|md)$/.test(f)) out['cli:' + f.replace(/\.(csv|md)$/, '')] = path.join(CLI, f);
+    const g = path.join(CLI, 'guides');
+    if (fs.existsSync(g)) for (const f of fs.readdirSync(g)) if (f.endsWith('.md')) out['cli:' + f.slice(0, -3)] = path.join(g, f);
+  }
   return out;
 }
 
@@ -64,7 +72,8 @@ function load(name) {
   const text = fs.readFileSync(file, 'utf8');
   let docs;
   if (file.endsWith('.md')) {
-    docs = text.split(/^## /m).slice(1).map((s, i) => {
+    // CLI-Anything docs nest their steps one level deeper, so split them on ### too.
+    docs = text.split(name.startsWith('cli:') ? /^#{2,3} /m : /^## /m).slice(1).map((s, i) => {
       const [title, ...rest] = s.split('\n');
       const kw = rest.find((l) => /^keywords:/i.test(l)) || '';
       return { No: String(i + 1), Section: title.trim(), Keywords: kw.replace(/^keywords:/i, '').trim(), Text: rest.filter((l) => l !== kw).join('\n').trim() };
@@ -177,7 +186,7 @@ function main(argv) {
     const n = Number(arg(args, '--n', 5)) || 5;
     const only = arg(args, '--in', '');
     const all = Object.keys(tables());
-    const names = only ? only.split(',').flatMap((t) => (t === 'stacks' ? all.filter((x) => x.startsWith('stack:')) : [t])) : all.filter((t) => !t.startsWith('stack:'));
+    const names = only ? only.split(',').flatMap((t) => (t === 'stacks' ? all.filter((x) => x.startsWith('stack:')) : t === 'cli' ? all.filter((x) => x.startsWith('cli:')) : [t])) : all.filter((t) => !/^(stack|cli):/.test(t));
     for (const t of names) if (!all.includes(t)) throw new Error('unknown table: ' + t + ' (try: node kb.js list)');
     const hits = rank(names, args.join(' '), n);
     return hits.length ? hits.map((h) => fmt(h.name, h.row, full)).join('\n\n') : 'No match. Try other words or --in <table>.';
