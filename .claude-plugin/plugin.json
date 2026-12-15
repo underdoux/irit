@@ -1,0 +1,8 @@
+{
+  "name": "irit",
+  "version": "0.1.0",
+  "description": "Token-frugal coding: terse answers, smallest complete change, root cause first, evidence before claims, cached project notes and map, no repeated file reads.",
+  "author": { "name": "underdoux", "url": "https://github.com/underdoux" },
+  "license": "MIT",
+  "keywords": ["tokens", "efficiency", "coding", "terse", "tdd", "debugging"]
+}

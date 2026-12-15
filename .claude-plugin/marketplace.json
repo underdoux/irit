@@ -1,0 +1,7 @@
+{
+  "name": "irit-local",
+  "owner": { "name": "underdoux" },
+  "plugins": [
+    { "name": "irit", "source": "./", "description": "Token-frugal coding in one plugin." }
+  ]
+}
