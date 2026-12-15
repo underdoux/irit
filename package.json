@@ -13,8 +13,9 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/hooks.test.js tests/kb.test.js tests/telegram.test.js tests/mcp.test.js",
+    "test": "node --test tests/hooks.test.js tests/kb.test.js tests/telegram.test.js tests/mcp.test.js tests/mcp-http.test.js",
     "telegram": "node bot/telegram.js",
+    "mcp:web": "node bot/mcp-http.js --tunnel",
     "check": "node scripts/check.js",
     "validate": "npm run check && npm test"
   }

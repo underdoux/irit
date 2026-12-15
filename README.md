@@ -82,7 +82,7 @@ node scripts/kb.js search "edit video" --in cli:catalog --n 3
 
 ## Bot Telegram
 
-Agent kamu di Telegram: kirim perintah dari HP, Claude Code mengerjakannya di proyek di komputermu, jawabannya dibalas ke chat. Hanya ID Telegram yang kamu izinkan yang dilayani. Bot bisa diajak ngobrol dan ingat percakapan per proyek. Token dan ID diisi di konektor `irit-telegram` (`/plugin`, pilih irit, Configure), lalu minta Claude "nyalakan bot telegram". Bisa juga dijalankan sendiri dengan `npm run telegram`. Cara pasang dan keamanannya ada di [docs/TELEGRAM.md](docs/TELEGRAM.md).
+Agent kamu di Telegram: kirim perintah dari HP, Claude Code mengerjakannya di proyek di komputermu, jawabannya dibalas ke chat. Hanya ID Telegram yang kamu izinkan yang dilayani. Bot bisa diajak ngobrol dan ingat percakapan per proyek. Token dan ID diisi di konektor `irit-telegram` (`/plugin`, pilih irit, Configure), lalu minta Claude "nyalakan bot telegram". Bisa juga dijalankan sendiri dengan `npm run telegram`. Untuk Claude web, `npm run mcp:web` membuat link konektor (custom connector di claude.ai) dari komputermu, termasuk tool `agent_ask` untuk menyuruh agent-mu dari Claude web. Cara pasang dan keamanannya ada di [docs/TELEGRAM.md](docs/TELEGRAM.md).
 
 ## Pasang
 

@@ -16,6 +16,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - Skill `irit-team`: membagi pekerjaan besar ke agent supaya konteks utama tetap kecil.
 - Bot Telegram `bot/telegram.js` (`npm run telegram`): memberi perintah ke Claude Code dari Telegram, dengan daftar ID yang diizinkan, sesi per proyek, `/stop`, dan tanpa `bypassPermissions`.
 - Konektor `irit-telegram` (server MCP `bot/mcp.js`) dengan pengaturan plugin: token bot disimpan di penyimpanan aman Claude Code; tool `telegram_bot` (start, stop, status) dan `telegram_send`.
+- Konektor untuk Claude web `bot/mcp-http.js` (`npm run mcp:web`): server MCP HTTP di komputer sendiri dengan path rahasia, tunnel lewat cloudflared, dan tool `agent_ask`.
 - Panduan `kb/web.md` dan `kb/android.md`, dicari per bagian.
 - Kata kunci bahasa Indonesia untuk pencarian (toko, restoran, klinik, belajar, dan lain-lain).
 - CI (Node 18-24, cek konsistensi, `claude plugin validate`, aturan nama branch dan judul PR), workflow rilis dari tag, Dependabot mingguan ke `develop`.

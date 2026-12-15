@@ -34,6 +34,7 @@ flowchart LR
 | `scripts/sync-cli-anything.js` | Alat maintainer: memperbarui `kb/cli/` dari clone CLI-Anything |
 | `scripts/check.js` | Cek konsistensi repo untuk CI dan rilis |
 | `bot/mcp.js` | Konektor `irit-telegram`: server MCP yang membaca pengaturan plugin dan menyalakan, menghentikan, atau memeriksa bot |
+| `bot/mcp-http.js` | Konektor yang sama lewat HTTP untuk Claude web, plus tool `agent_ask` |
 | `bot/telegram.js` | Bot Telegram yang menjalankan `claude -p` di proyek (lihat [TELEGRAM.md](TELEGRAM.md)) |
 | `skills/*/SKILL.md` | Instruksi per pekerjaan, dimuat hanya saat dipakai |
 | `agents/*.md` | Subagent dengan konteks terpisah: scout, architect, builder, tester, debugger, reviewer, security, ui-auditor |

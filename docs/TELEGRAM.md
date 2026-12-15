@@ -39,6 +39,26 @@ Tool konektor:
 
 Kalau tool `telegram_*` tidak muncul, cek `/mcp` di Claude Code: server plugin bisa menunggu sampai semua pengaturannya terisi.
 
+## Konektor untuk Claude web (link MCP)
+
+`bot/mcp-http.js` adalah konektor yang sama dalam bentuk link, untuk dipasang di claude.ai sebagai *custom connector*. Selain `telegram_bot` dan `telegram_send`, ada tool `agent_ask`: Claude web bisa menyuruh agent-mu (Claude Code dengan irit) mengerjakan sesuatu di proyek di komputermu dan membaca jawabannya.
+
+Server ini jalan **di komputermu**, jadi link hanya hidup selama komputer menyala dan perintahnya jalan. Claude web memanggilnya lewat internet, jadi perlu tunnel HTTPS. Yang paling mudah adalah Cloudflare Quick Tunnel (gratis, tanpa akun).
+
+1. Pasang `cloudflared` dari [rilis resminya](https://github.com/cloudflare/cloudflared/releases). Tanpa hak admin: unduh file untuk sistemmu (misalnya `cloudflared-windows-amd64.exe`), ganti namanya menjadi `cloudflared`, taruh di folder yang ada di PATH, atau isi `CLOUDFLARED_BIN` dengan path lengkapnya.
+2. Isi token dan ID di `~/.config/irit/telegram.env` (lihat bagian "Pasang tanpa konektor"). Konektor web tidak bisa membaca pengaturan plugin Claude Code.
+3. Dari folder repo irit, jalankan `npm run mcp:web`. Setelah beberapa detik muncul link seperti `https://kata-acak.trycloudflare.com/mcp/<rahasia>`.
+4. Di claude.ai: **Settings > Connectors > Add custom connector**, beri nama `irit`, tempel link itu, lalu simpan.
+5. Di chat Claude web, aktifkan konektor `irit`, lalu misalnya: "tanya agent irit: kenapa tes di proyek web gagal?".
+
+Hal yang perlu diketahui:
+
+- **Link adalah kunci.** Siapa pun yang punya link bisa menjalankan agent di komputermu. Jangan dibagikan. Untuk mengganti rahasianya, hapus `~/.config/irit/mcp-secret` lalu jalankan ulang, dan perbarui link di claude.ai.
+- **Link Quick Tunnel berubah setiap kali dijalankan ulang**; rahasianya tetap. Kalau ingin link tetap, pakai Cloudflare Tunnel bernama dengan akun dan domain sendiri, lalu arahkan ke `http://127.0.0.1:8787` dan jalankan `node bot/mcp-http.js` tanpa `--tunnel`.
+- **Laptop kantor:** membuka tunnel dari laptop kantor ke internet bisa melanggar aturan IT perusahaan. Tanyakan dulu, atau pakai komputer pribadi.
+- `agent_ask` memakai mode izin yang sama dengan bot (`acceptEdits` bawaan, `bypassPermissions` ditolak) dan satu pekerjaan pada satu waktu. Pekerjaan yang lama bisa melewati batas waktu tunggu Claude web; untuk itu pakai Telegram.
+- Server hanya mendengarkan di `127.0.0.1`, menolak path selain path rahasia, dan membatasi ukuran permintaan 1 MB.
+
 ## Pasang tanpa konektor
 
 Kalau tidak memakai Claude Code untuk menyalakannya, bot bisa dijalankan sendiri dengan file konfigurasi:
