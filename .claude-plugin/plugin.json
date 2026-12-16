@@ -1,6 +1,6 @@
 {
   "name": "irit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Token-frugal coding plus design: terse answers, smallest complete change, root cause first, evidence before claims, cached project notes and map, no repeated file reads, and an on-demand UI/UX knowledge base for web and Android, CLI-Anything harnesses, coding agents, and a Telegram bot.",
   "author": {
     "name": "underdoux",

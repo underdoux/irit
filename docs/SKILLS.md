@@ -10,7 +10,8 @@ Panggil dengan `/nama-skill` atau cukup minta dengan kata-kata biasa; Claude mem
 | `/irit-spec` | Ide mentah jadi spesifikasi singkat, pertanyaan satu per satu | "aku mau bikin fitur langganan" |
 | `/irit-plan` | Spesifikasi jadi tiket kecil berurutan | "pecah spec ini jadi tiket" |
 | `/irit-build` | Kerjakan fitur atau tiket: tes dulu, verifikasi, berhenti | "kerjakan tiket 2" |
-| `/irit-fix` | Bug, tes gagal, regresi | "login error 500" |
+| `/irit-fix` | Bug, tes gagal, regresi; setelah diperbaiki, cari bug yang sama di tempat lain | "login error 500" |
+| `/irit-hunt` | Cari bug yang belum ketahuan di folder, branch atau perubahan staged; hanya bug terverifikasi yang dilaporkan, diperbaiki kalau kamu pilih | `/irit-hunt src/`, `/irit-hunt -b fitur-x --fix`, "cari bug di folder api" |
 | `/irit-review` | Review diff: satu baris per temuan | "review branch ini" |
 | `/irit-ship` | Cek lengkap, pesan commit, isi PR | "ship" |
 | `/irit-audit` | Audit seluruh repo, 10 temuan teratas | "audit repo ini" |
@@ -54,6 +55,18 @@ node scripts/kb.js search "empty state" --in ux-guidelines --n 3
 | `irit-reviewer` | Review kode kedua di konteks terpisah | Ikut sesi |
 | `irit-security` | Review keamanan: injeksi, akses, rahasia, dependensi | Ikut sesi |
 | `irit-ui-auditor` | Audit UI dari screenshot dan kode, temuan berurutan dari dampak terbesar | Ikut sesi |
+| `irit-hunter` | Tahap 1 `/irit-hunt`: catat semua dugaan bug dengan bukti | Ikut sesi |
+| `irit-skeptic` | Tahap 2: coba sanggah tiap dugaan; hanya menolak kalau yakin | Ikut sesi |
+| `irit-referee` | Tahap 3: baca kode sendiri, putuskan, beri tingkat keparahan dan jenis perbaikan | Ikut sesi |
+
+### Cara kerja `/irit-hunt`
+
+1. Pilih file (folder, branch, atau `--staged`) dan urutkan dari yang paling berisiko: input dari luar, login dan hak akses, uang dan penulisan data, proses paralel, penanganan error.
+2. Pemburu mencatat semua yang mencurigakan, termasuk error yang ditelan diam-diam.
+3. Penyanggah membaca ulang kodenya dan menolak dugaan hanya kalau yakin lebih dari dua pertiga, karena membuang bug sungguhan dihitung dua kali lebih buruk.
+4. Wasit membaca kode sendiri dan memutuskan. Setiap bug diberi jenis perbaikan: `safe` (lokal, bisa dibuktikan dengan tes), `review` (mengubah perilaku, perlu persetujuan), `refactor` (perlu rencana).
+5. Tidak ada yang diubah sampai kamu memilih. Bug `safe` diperbaiki satu per satu dengan tes; kalau tes lain gagal, perbaikan itu dibatalkan.
+6. Setiap perbaikan diikuti pencarian bug kembarannya di tempat lain (label `BUG`, `WATCH`, `OK`, `REVIEW`).
 
 ## Bot Telegram
 

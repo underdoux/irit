@@ -21,7 +21,8 @@ Satu plugin Claude Code untuk coding dan desain yang hemat token. Isinya gabunga
 | `/irit-spec` | Ide mentah jadi spesifikasi singkat, ditanya satu per satu |
 | `/irit-plan` | Spesifikasi jadi tiket kecil berurutan |
 | `/irit-build` | Kerjakan fitur atau tiket: tes dulu, verifikasi, berhenti |
-| `/irit-fix` | Bug, tes gagal, regresi, temuan QA |
+| `/irit-fix` | Bug, tes gagal, regresi, temuan QA, lalu cari bug yang sama di tempat lain |
+| `/irit-hunt` | Cari bug yang belum ketahuan: pemburu, penyanggah dan wasit, hanya bug terverifikasi yang dilaporkan |
 | `/irit-review` | Review diff: satu baris per temuan, termasuk keamanan |
 | `/irit-ship` | Cek lengkap, pesan commit, isi PR |
 | `/irit-audit` | Audit seluruh repo, 10 temuan teratas |
@@ -48,6 +49,7 @@ Agent coding (masing-masing di konteks terpisah, hanya laporan ringkasnya yang k
 | `irit-reviewer` | Review kode kedua |
 | `irit-security` | Review keamanan |
 | `irit-ui-auditor` | Audit UI dari screenshot dan kode |
+| `irit-hunter`, `irit-skeptic`, `irit-referee` | Tiga tahap `/irit-hunt`: catat semua dugaan bug, coba sanggah, lalu putuskan dengan membaca kode |
 
 Penjelasan lengkap dan contoh: [docs/SKILLS.md](docs/SKILLS.md).
 
@@ -108,7 +110,7 @@ Nonaktifkan plugin yang sudah digabung supaya aturannya tidak dobel, misalnya `c
 ## Mulai di proyek
 
 1. Jalankan `/irit-memory init` sekali di repo.
-2. Kerja seperti biasa. Fitur besar: `/irit-spec` lalu `/irit-plan` lalu `/irit-build`. Bug: `/irit-fix`. UI: `/irit-design`, lalu `/irit-web` atau `/irit-android`. Sebelum merge: `/irit-ship`.
+2. Kerja seperti biasa. Fitur besar: `/irit-spec` lalu `/irit-plan` lalu `/irit-build`. Bug: `/irit-fix`. Cari bug: `/irit-hunt`. UI: `/irit-design`, lalu `/irit-web` atau `/irit-android`. Sebelum merge: `/irit-ship`.
 
 ## Pengembangan
 

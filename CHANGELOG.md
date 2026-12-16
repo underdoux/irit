@@ -4,6 +4,17 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+- Skill `irit-hunt`: berburu bug dengan tiga agent terpisah. `irit-hunter` mencatat semua dugaan, `irit-skeptic` mencoba menyanggah, `irit-referee` membaca kode dan memutuskan. Hanya bug terverifikasi yang dilaporkan; perbaikan hanya untuk yang kamu pilih, satu per satu dengan tes. Ide dari bug-hunt (MIT) dan bug-hunter (MIT).
+- `irit-fix` langkah 6, echo scan: setelah perbaikan, cari bug yang sama di tempat lain dan beri label BUG, WATCH, OK, REVIEW. Ide dari bug-echo (Apache-2.0).
+- `irit-fix`: `git bisect run` untuk regresi.
+
+### Changed
+- `irit-review`, `irit-reviewer` dan `irit-debugger` sekarang memeriksa error yang ditelan diam-diam. Ide dari silent-failure-hunter (Apache-2.0).
+- `irit-audit` dan `irit-team` memakai `/irit-hunt` untuk bagian yang paling berisiko.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added
@@ -34,6 +45,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 ### Added
 - Rilis pertama: aturan inti hemat token, 14 skill, agent `irit-scout` dan `irit-reviewer`, hook penjaga baca ulang, penjaga perintah berbahaya, memori proyek `.irit/`, `squeeze.js`, `map.js`, `mode.js`.
 
-[Unreleased]: https://github.com/underdoux/irit/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/underdoux/irit/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/underdoux/irit/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/underdoux/irit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/underdoux/irit/releases/tag/v0.1.0

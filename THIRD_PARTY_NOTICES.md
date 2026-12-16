@@ -56,6 +56,10 @@ Yang **tidak** disalin dari UI UX Pro Max: skrip Python, katalog Google Fonts, l
 | [REA](https://github.com/morluto/rea) | morluto | MIT | Reverse engineering yang legal |
 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Panniantong | MIT | Riset dari sumber publik (tanpa scraping yang perlu login) |
 | [career-ops](https://github.com/career-ops-hq/career-ops) | Santiago Fernández de Valderrama | MIT | Mencocokkan lowongan dengan CV |
+| [bug-hunt](https://github.com/danpeg/bug-hunt) | Dan Peguine | MIT | Tiga agent terpisah (pemburu, penyanggah, wasit) dan hukuman dua kali lipat untuk penyanggah yang membuang bug sungguhan (`/irit-hunt`) |
+| [bug-hunter](https://github.com/codexstar69/bug-hunter) | codexstar69 | MIT | Urutkan file berdasarkan risiko sebelum berburu, isi repo dianggap data, jenis perbaikan (aman, perlu review, refactor), batalkan perbaikan kalau tes gagal |
+| [bug-echo](https://github.com/Terryc21/bug-echo) | Terry Nyberg, Coffee & Code LLC | Apache-2.0 | Setelah bug diperbaiki, cari kembarannya dengan pola yang dicek ke kode lama, beri label BUG, WATCH, OK, REVIEW (`/irit-fix` langkah 6) |
+| [pr-review-toolkit: silent-failure-hunter](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit) | Anthropic | Apache-2.0 | Daftar error yang ditelan diam-diam (catch kosong, fallback tanpa log, catch terlalu luas) di review, debugger dan pemburu bug |
 
 Dari CLI-Anything, yang **tidak** disalin: kode Python harness per software, `skill_generator.py`, perintah plugin, dan CLI-Hub. Skill `/irit-cli` ditulis ulang oleh irit. CLI di katalog dipasang sendiri oleh pengguna dari sumber aslinya, masing-masing dengan lisensinya.
 
@@ -73,6 +77,8 @@ Dari CLI-Anything, yang **tidak** disalin: kode Python harness per software, `sk
 | [genjutsu](https://github.com/AThevon/genjutsu) | GitHub tidak bisa memastikan lisensinya (NOASSERTION) |
 | [compose-skill (aldefy)](https://github.com/aldefy/compose-skill) | GitHub tidak bisa memastikan lisensinya (NOASSERTION) |
 | Katalog Google Fonts dan ikon Phosphor dari UI UX Pro Max | Lisensi datanya terpisah dan ukurannya besar |
+| [skills (Trail of Bits)](https://github.com/trailofbits/skills): patching-bugs, variant-analysis, regression-hunt | Lisensi CC-BY-SA-4.0 bersifat share-alike, jadi tidak ada teks yang disalin atau ditulis ulang. Bisa dipasang sendiri dari sumbernya |
+| [claude-skill-bisect](https://github.com/lkc-studio/claude-skill-bisect) dan beberapa skill tes flaky | Tidak ada lisensi |
 
 ## Kalau menambah sumber baru
 

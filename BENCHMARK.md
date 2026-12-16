@@ -44,4 +44,11 @@ guides) is never loaded: `scripts/kb.js` returns only matching rows. Examples me
 For comparison, loading the UI UX Pro Max skill text plus its tables into context would cost
 tens of thousands of tokens.
 
+## 0.3.0: bug hunting added
+
+`/irit-hunt` and its three agents (hunter, skeptic, referee) raised the listing from ~1,123 to
+**~1,257 tok** per session (measured with `claude plugin details irit` on 2026-12-17). The hunt
+itself costs three fresh agent contexts, so use it on a folder or branch, not on a one-line change.
+The echo scan and the silent-failure checks were added inside existing skills and agents.
+
 Not measured yet: a live A/B run on a real task (output tokens and number of tool calls).

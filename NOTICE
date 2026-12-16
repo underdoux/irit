@@ -53,6 +53,12 @@ Coding agents and Telegram bot
 - superpowers subagent-driven-development, Jesse Vincent (MIT)
 - Telegram plugin, Anthropic (Apache-2.0)
 
+Bug finding and fixing
+- bug-hunt, Dan Peguine (MIT)
+- bug-hunter, codexstar69 (MIT)
+- bug-echo, Terry Nyberg / Coffee & Code LLC (Apache-2.0)
+- pr-review-toolkit silent-failure-hunter, Anthropic (Apache-2.0)
+
 CLI harnesses
 - CLI-Anything, HKUDS (Apache-2.0)
 
