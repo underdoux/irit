@@ -1,12 +1,19 @@
 # irit
 
 [![CI](https://github.com/underdoux/irit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/underdoux/irit/actions/workflows/ci.yml)
-![versi](https://img.shields.io/badge/versi-0.2.0-blue)
-![lisensi](https://img.shields.io/badge/lisensi-MIT-green)
+[![Release](https://github.com/underdoux/irit/actions/workflows/release.yml/badge.svg)](https://github.com/underdoux/irit/actions/workflows/release.yml)
+[![versi](https://img.shields.io/badge/versi-0.3.0-blue)](CHANGELOG.md)
+[![lisensi](https://img.shields.io/badge/lisensi-MIT-green)](LICENSE)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](https://docs.claude.com/en/docs/claude-code/plugins)
+[![Node](https://img.shields.io/badge/node-%E2%89%A518-339933?logo=node.js&logoColor=white)](package.json)
+[![skill](https://img.shields.io/badge/skill-19-6f42c1)](docs/SKILLS.md)
+[![agent](https://img.shields.io/badge/agent-11-6f42c1)](docs/SKILLS.md#agent)
+[![Dependabot](https://img.shields.io/badge/Dependabot-aktif-025e8c?logo=dependabot)](.github/dependabot.yml)
+[![token](https://img.shields.io/badge/biaya%20tetap-~1.700%20tok%2Fsesi-orange)](BENCHMARK.md)
 
-Satu plugin Claude Code untuk coding dan desain yang hemat token. Isinya gabungan ide dari 28 plugin dan skill populer (lihat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), ditulis ulang supaya ringkas: aturan inti pendek yang selalu aktif, skill yang baru dimuat saat dipakai, pengetahuan desain yang dicari bukan dimuat, dan hook yang mencegah kerja berulang.
+Satu plugin Claude Code untuk coding dan desain yang hemat token. Isinya gabungan ide dari 32 plugin dan skill populer (lihat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), ditulis ulang supaya ringkas: aturan inti pendek yang selalu aktif, skill yang baru dimuat saat dipakai, pengetahuan desain yang dicari bukan dimuat, dan hook yang mencegah kerja berulang.
 
-## Yang selalu aktif (sekitar 1.600 token per sesi)
+## Yang selalu aktif (sekitar 1.700 token per sesi)
 
 - **Aturan inti** lewat hook SessionStart: jawaban duluan, tanpa basa-basi, langkah bernomor, perubahan sekecil mungkin, cari akar masalah, tidak mengklaim selesai tanpa bukti.
 - **Penjaga baca ulang**: menolak sekali pembacaan ulang file yang belum berubah di sesi yang sama.
@@ -124,4 +131,4 @@ Branch: `main` stabil dan diberi tag rilis, `develop` untuk pekerjaan baru, bran
 
 ## Lisensi
 
-[MIT](LICENSE), hak cipta underdoux. Data di `kb/uiux/` berasal dari UI UX Pro Max dengan lisensi MIT miliknya sendiri ([kb/uiux/LICENSE](kb/uiux/LICENSE)). Semua sumber dan lisensinya: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dan [NOTICE](NOTICE).
+[MIT](LICENSE), hak cipta underdoux. Data di `kb/uiux/` berasal dari UI UX Pro Max dengan lisensi MIT miliknya sendiri ([kb/uiux/LICENSE](kb/uiux/LICENSE)). Data di `kb/cli/` berasal dari CLI-Anything dengan lisensi Apache-2.0 ([kb/cli/LICENSE](kb/cli/LICENSE)). Semua sumber dan lisensinya: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dan [NOTICE](NOTICE).

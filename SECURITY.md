@@ -8,8 +8,8 @@ Jangan buka issue publik untuk masalah keamanan. Laporkan lewat [GitHub Security
 
 | Versi | Didukung |
 |---|---|
-| 0.2.x | Ya |
-| < 0.2 | Tidak |
+| 0.3.x | Ya |
+| < 0.3 | Tidak |
 
 ## Yang dilakukan irit
 

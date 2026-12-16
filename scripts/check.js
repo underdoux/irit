@@ -23,6 +23,8 @@ if (pkg.license !== plugin.license) fail('license differs between package.json a
 if (!read('CHANGELOG.md').includes(`## [${plugin.version}]`)) fail(`CHANGELOG.md has no "## [${plugin.version}]" section`);
 const tag = process.env.GITHUB_REF_TYPE === 'tag' ? process.env.GITHUB_REF_NAME : '';
 if (tag && tag !== 'v' + plugin.version) fail(`tag ${tag} does not match version v${plugin.version}`);
+const badge = read('README.md').match(/badge\/versi-([^-]+)-/);
+if (badge && badge[1] !== plugin.version) fail(`README version badge ${badge[1]} != plugin.json ${plugin.version}`);
 
 function frontmatter(file) {
   const m = read(file).match(/^---\n([\s\S]*?)\n---\n/);

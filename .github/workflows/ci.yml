@@ -18,6 +18,7 @@ jobs:
   test:
     name: test (node ${{ matrix.node }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     # Windows is new and not verified yet: it reports, but does not block merges.
     continue-on-error: ${{ matrix.experimental }}
     strategy:
@@ -31,8 +32,8 @@ jobs:
             node: 22
             experimental: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - name: Consistency check
@@ -43,9 +44,10 @@ jobs:
   validate:
     name: claude plugin validate
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Validate plugin and marketplace manifests
@@ -55,6 +57,7 @@ jobs:
     name: branch and PR title
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check branch name and PR title
         env:

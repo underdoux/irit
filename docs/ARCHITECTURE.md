@@ -37,7 +37,7 @@ flowchart LR
 | `bot/mcp-http.js` | Konektor yang sama lewat HTTP untuk Claude web, plus tool `agent_ask` |
 | `bot/telegram.js` | Bot Telegram yang menjalankan `claude -p` di proyek (lihat [TELEGRAM.md](TELEGRAM.md)) |
 | `skills/*/SKILL.md` | Instruksi per pekerjaan, dimuat hanya saat dipakai |
-| `agents/*.md` | Subagent dengan konteks terpisah: scout, architect, builder, tester, debugger, reviewer, security, ui-auditor |
+| `agents/*.md` | Subagent dengan konteks terpisah: scout, architect, builder, tester, debugger, reviewer, security, ui-auditor, dan tiga tahap `/irit-hunt` (hunter, skeptic, referee) |
 | `kb/` | Data desain dan CLI-Anything (lihat `kb/README.md`) |
 | `tests/` | Tes `node:test` tanpa dependensi |
 
