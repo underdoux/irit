@@ -14,7 +14,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 ### Changed
 - `irit-review`, `irit-reviewer` dan `irit-debugger` sekarang memeriksa error yang ditelan diam-diam. Ide dari silent-failure-hunter (Apache-2.0).
 - `irit-audit` dan `irit-team` memakai `/irit-hunt` untuk bagian yang paling berisiko.
-- Workflow memakai `actions/checkout@v7` dan `actions/setup-node@v7` (menggantikan PR Dependabot #1), setiap job punya batas waktu, dan rilis menyertakan `SHA256SUMS`.
+- Workflow memakai `actions/checkout@v7` dan `actions/setup-node@v7` (menggantikan PR Dependabot #1), setiap job punya batas waktu, dan rilis menyertakan `SHA256SUMS`. Rilis yang dibuat dari halaman GitHub juga didukung.
 - README: badge CI, rilis, versi, lisensi, Node, jumlah skill dan agent, Dependabot, biaya token. `npm run check` memastikan badge versi sama dengan versi plugin.
 - Dokumen diperbarui ke 0.3.0 (SECURITY, CONTRIBUTING, ARCHITECTURE, README).
 

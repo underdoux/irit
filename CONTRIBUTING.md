@@ -56,7 +56,7 @@ Lalu:
 1. Di `develop`: naikkan versi yang sama di `package.json`, `.claude-plugin/plugin.json` dan `.claude-plugin/marketplace.json`.
 2. Pindahkan isi `[Unreleased]` di CHANGELOG ke `## [X.Y.Z] - YYYY-MM-DD` dan perbarui link di bawah.
 3. `npm run validate`, lalu PR `develop` ke `main` berjudul `release: vX.Y.Z`.
-4. Setelah merge: `git tag vX.Y.Z && git push origin vX.Y.Z`. Workflow Release menjalankan cek dan tes, lalu membuat rilis GitHub dengan zip, file `SHA256SUMS` dan catatan dari CHANGELOG. Workflow gagal kalau tag dan versi tidak sama.
+4. Setelah merge: `git tag vX.Y.Z && git push origin vX.Y.Z`. Workflow Release menjalankan cek dan tes, lalu membuat rilis GitHub dengan zip, file `SHA256SUMS` dan catatan dari CHANGELOG. Workflow gagal kalau tag dan versi tidak sama. Tanpa terminal: di GitHub buka **Releases > Draft a new release**, ketik tag `vX.Y.Z` (buat baru, target `main`), isi catatan dari CHANGELOG, lalu **Publish release**; workflow menambahkan zip dan `SHA256SUMS` ke rilis itu.
 5. Badge versi di README ikut dinaikkan; `npm run check` gagal kalau lupa.
 
 ## Tes

@@ -32,4 +32,10 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "irit-${GITHUB_REF_NAME}.zip" SHA256SUMS --title "irit $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+        # A release drafted on github.com already exists: add the files to it instead.
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "irit-${GITHUB_REF_NAME}.zip" SHA256SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "irit-${GITHUB_REF_NAME}.zip" SHA256SUMS --title "irit $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          fi
