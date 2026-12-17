@@ -5,7 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const http = require('http');
-const { loadConfig, parseEnvFile, chunk, createBot, makeApi } = require('../bot/telegram.js');
+const { loadConfig, parseEnvFile, chunk, createBot, makeApi, claudeCommand, stopProcess } = require('../bot/telegram.js');
 
 function tmp() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'irit-tg-'));
@@ -137,4 +137,56 @@ test('HTTP client talks to the Bot API', async () => {
   srv.close();
   assert.strictEqual(me.username, 'iritbot');
   assert.deepStrictEqual(seen[0], { url: '/bot123:abc/getMe', body: { a: 1 } });
+});
+
+// Windows: claude.exe runs without a shell, npm's claude.cmd through cmd.exe with quoted arguments.
+test('windows: claude.exe is spawned directly, without a shell', () => {
+  const files = new Set(['C:\\npm\\claude.cmd', 'C:\\Users\\Nama Saya\\.local\\bin\\claude.exe', 'C:\\Users\\Nama Saya\\.local\\bin\\claude.cmd']);
+  const env = { PATH: 'C:\\Windows;"C:\\Users\\Nama Saya\\.local\\bin";C:\\npm', PATHEXT: '.COM;.EXE;.BAT;.CMD' };
+  const c = claudeCommand('claude', ['-p', '--allowedTools', 'Bash(npm test:*),Bash(git status)'], { platform: 'win32', env, exists: (f) => files.has(f) });
+  assert.strictEqual(c.file, 'C:\\Users\\Nama Saya\\.local\\bin\\claude.exe');
+  assert.deepStrictEqual(c.args, ['-p', '--allowedTools', 'Bash(npm test:*),Bash(git status)']);
+  assert.ok(!c.options.shell, 'no shell for an .exe');
+});
+
+test('windows: claude.cmd goes through cmd.exe with every argument quoted', () => {
+  const env = { Path: 'C:\\npm', ComSpec: 'C:\\Windows\\system32\\cmd.exe' };
+  const c = claudeCommand('claude', ['-p', '--allowedTools', 'Bash(npm test:*),Bash(git status)'], { platform: 'win32', env, exists: (f) => f === 'C:\\npm\\claude.cmd' });
+  assert.strictEqual(c.file, 'C:\\Windows\\system32\\cmd.exe');
+  assert.deepStrictEqual(c.args, ['/d', '/s', '/c', '""C:\\npm\\claude.cmd" "-p" "--allowedTools" "Bash(npm test:*),Bash(git status)""']);
+  assert.strictEqual(c.options.windowsVerbatimArguments, true);
+  assert.ok(!c.options.shell);
+  assert.throws(() => claudeCommand('claude', ['-p', '100%'], { platform: 'win32', env, exists: (f) => f === 'C:\\npm\\claude.cmd' }), /tidak aman/);
+});
+
+test('windows: a .js CLAUDE_BIN runs with node; other systems are unchanged', () => {
+  const js = claudeCommand('C:\\x\\cli.js', ['-p'], { platform: 'win32', env: {}, exists: () => true });
+  assert.deepStrictEqual([js.file, js.args], [process.execPath, ['C:\\x\\cli.js', '-p']]);
+  const nix = claudeCommand('claude', ['-p'], { platform: 'linux', env: {}, exists: () => false });
+  assert.deepStrictEqual([nix.file, nix.args, nix.options], ['claude', ['-p'], {}]);
+});
+
+test('windows: stopping kills the whole process tree with taskkill', () => {
+  const ran = [];
+  const child = { pid: 4321, exitCode: null, signalCode: null, kill: () => ran.push('kill') };
+  stopProcess(child, { platform: 'win32', run: (file, args) => (ran.push([file, args]), { on() {} }) });
+  assert.deepStrictEqual(ran, [['taskkill', ['/pid', '4321', '/T', '/F']]]);
+  const nix = [];
+  stopProcess({ pid: 1, exitCode: null, signalCode: null, kill: (s) => nix.push(s) }, { platform: 'linux' });
+  assert.deepStrictEqual(nix, ['SIGTERM']);
+});
+
+test('/stop ends a running job and replies Dihentikan', async () => {
+  const t = setup();
+  const slow = path.join(t.dir, 'slow-claude.js');
+  fs.writeFileSync(slow, `#!/usr/bin/env node\nprocess.stdin.resume();\nsetTimeout(() => {}, 60000);\n`);
+  fs.chmodSync(slow, 0o755);
+  t.cfg.claudeBin = slow;
+  const running = t.bot.handleUpdate(msg('kerja lama'));
+  await new Promise((r) => setTimeout(r, 300));
+  assert.ok(t.bot.busy);
+  await t.bot.handleUpdate(msg('/stop'));
+  await running;
+  assert.ok(!t.bot.busy);
+  assert.ok(t.sent.includes('Dihentikan.'), t.sent.join(' | '));
 });

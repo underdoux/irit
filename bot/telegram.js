@@ -108,18 +108,66 @@ function makeApi(cfg) {
   };
 }
 
+// Find a command on Windows the way cmd.exe does: PATH folders in order, PATHEXT extensions in order.
+function findOnWindows(bin, env, exists) {
+  const w = path.win32;
+  const exts = (env.PATHEXT || '.COM;.EXE;.BAT;.CMD').split(';').filter(Boolean);
+  const names = w.extname(bin) ? [bin] : exts.map((e) => bin + e.toLowerCase());
+  const dirs = /[\\/]/.test(bin) ? [''] : (env.PATH || env.Path || '').split(';').map((d) => d.trim().replace(/^"|"$/g, '')).filter(Boolean);
+  for (const d of dirs) for (const n of names) {
+    const f = d ? w.join(d, n) : n;
+    if (exists(f)) return f;
+  }
+  return null;
+}
+
+// How to start Claude Code without a shell. On Windows, claude.exe runs directly; npm's claude.cmd
+// needs cmd.exe, so each argument is quoted (they are already limited by MODE/MODEL/TOOLS/SESSION rules).
+function claudeCommand(bin, args, { platform = process.platform, env = process.env, exists = fs.existsSync } = {}) {
+  if (platform !== 'win32') return { file: bin, args, options: {} };
+  const file = findOnWindows(bin, env, exists) || bin;
+  const ext = path.win32.extname(file).toLowerCase();
+  if (['.js', '.mjs', '.cjs'].includes(ext)) return { file: process.execPath, args: [file, ...args], options: {} };
+  if (ext !== '.cmd' && ext !== '.bat') return { file, args, options: {} };
+  const all = [file, ...args];
+  if (all.some((a) => /["%\r\n]/.test(a))) throw new Error('Argumen untuk claude.cmd tidak aman (mengandung " atau %).');
+  const line = all.map((a) => `"${a}"`).join(' ');
+  return { file: env.ComSpec || env.COMSPEC || 'cmd.exe', args: ['/d', '/s', '/c', `"${line}"`], options: { windowsVerbatimArguments: true } };
+}
+
+// Stop a job. On Windows, kill the whole tree, so tools that Claude Code started stop too.
+function stopProcess(child, { platform = process.platform, run = spawn } = {}) {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return;
+  if (platform === 'win32' && child.pid) {
+    run('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }).on('error', () => child.kill());
+  } else {
+    child.kill('SIGTERM');
+  }
+}
+
 function runClaude(cfg, { prompt, cwd, mode, session }, onChild) {
   const args = ['-p', '--output-format', 'json', '--permission-mode', mode];
   if (cfg.model) args.push('--model', cfg.model);
   if (cfg.tools) args.push('--allowedTools', cfg.tools);
   if (session && SESSION_RE.test(session)) args.push('--resume', session);
   return new Promise((resolve) => {
+    let cmd;
+    try {
+      cmd = claudeCommand(cfg.claudeBin, args);
+    } catch (e) {
+      return resolve({ ok: false, text: e.message });
+    }
     // The prompt goes through stdin, never the command line, so it cannot be read as flags or shell syntax.
-    const child = spawn(cfg.claudeBin, args, { cwd, shell: process.platform === 'win32', stdio: ['pipe', 'pipe', 'pipe'] });
-    onChild(child);
+    const child = spawn(cmd.file, cmd.args, { cwd, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, ...cmd.options });
+    let stopped = false;
+    const stop = () => {
+      stopped = true;
+      stopProcess(child);
+    };
+    onChild({ stop });
     let out = '';
     let err = '';
-    const timer = setTimeout(() => child.kill('SIGTERM'), cfg.timeoutMs);
+    const timer = setTimeout(stop, cfg.timeoutMs);
     child.stdout.on('data', (d) => (out += d));
     child.stderr.on('data', (d) => (err += d));
     child.on('error', (e) => {
@@ -141,7 +189,7 @@ function runClaude(cfg, { prompt, cwd, mode, session }, onChild) {
           cost: j.total_cost_usd,
         });
       }
-      if (signal) return resolve({ ok: false, text: 'Dihentikan.' });
+      if (signal || stopped) return resolve({ ok: false, text: 'Dihentikan.' });
       resolve({ ok: false, text: `Claude Code keluar dengan kode ${code}.\n${(err || out).trim().slice(-1500)}` });
     });
     child.stdin.end(prompt);
@@ -210,7 +258,7 @@ function createBot(cfg, { api = makeApi(cfg), log = console.log, run = runClaude
         return send(chatId, `Mode: ${arg}`);
       case '/stop':
         if (!job) return send(chatId, 'Tidak ada pekerjaan yang jalan.');
-        job.child && job.child.kill('SIGTERM');
+        job.stop && job.stop();
         return send(chatId, 'Menghentikan...');
       default:
         return null;
@@ -220,11 +268,11 @@ function createBot(cfg, { api = makeApi(cfg), log = console.log, run = runClaude
   async function prompt(chatId, text) {
     if (job) return send(chatId, 'Masih mengerjakan perintah sebelumnya. Tunggu, atau /stop.');
     const project = state.project;
-    job = { child: null };
+    job = { stop: null };
     await api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
     const typing = setInterval(() => api('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {}), 4500);
     try {
-      const r = await run(cfg, { prompt: text, cwd: cfg.projects[project], mode: state.mode, session: state.sessions[project] }, (c) => (job.child = c));
+      const r = await run(cfg, { prompt: text, cwd: cfg.projects[project], mode: state.mode, session: state.sessions[project] }, (h) => (job.stop = h.stop));
       if (r.session) {
         state.sessions[project] = r.session;
         save();
@@ -291,5 +339,5 @@ async function main() {
   }
 }
 
-module.exports = { loadConfig, parseEnvFile, chunk, createBot, runClaude, makeApi, MODES };
+module.exports = { loadConfig, parseEnvFile, chunk, createBot, runClaude, claudeCommand, stopProcess, makeApi, MODES };
 if (require.main === module) main().catch((e) => { console.error('[irit]', e.message); process.exit(1); });

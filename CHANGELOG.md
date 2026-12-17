@@ -4,6 +4,9 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ## [Unreleased]
 
+### Fixed
+- Bot Telegram dan `agent_ask` di Windows: Claude Code dijalankan tanpa `shell: true`, jadi peringatan DEP0190 hilang dan `IRIT_TG_ALLOWED_TOOLS` yang berisi spasi tidak lagi pecah. `/stop` dan batas waktu sekarang mematikan seluruh pohon proses dengan `taskkill /T /F`, jadi `claude.exe` tidak tertinggal jalan.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

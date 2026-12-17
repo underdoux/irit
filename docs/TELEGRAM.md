@@ -110,7 +110,7 @@ Semua bisa diisi lewat Configure di `/plugin` (konektor, disarankan), di `~/.con
 | `IRIT_TG_ALLOWED_TOOLS` | Tidak | Diteruskan ke `--allowedTools`, misalnya `Bash(npm test:*)` |
 | `IRIT_TG_MODEL` | Tidak | Diteruskan ke `--model` |
 | `IRIT_TG_TIMEOUT_MIN` | Tidak | Batas waktu satu pekerjaan, bawaan 30 menit |
-| `CLAUDE_BIN` | Tidak | Path ke `claude` kalau tidak ada di PATH |
+| `CLAUDE_BIN` | Tidak | Path ke `claude` kalau tidak ada di PATH. Di Windows, `claude.exe` dijalankan langsung tanpa shell; `claude.cmd` (pasang lewat npm) lewat `cmd.exe` |
 | `IRIT_TG_CONFIG_DIR` | Tidak | Folder konfigurasi, bawaan `~/.config/irit` |
 
 Status (proyek aktif, mode, ID sesi per proyek) disimpan di `~/.config/irit/telegram-state.json`.
